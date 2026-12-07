@@ -1,0 +1,49 @@
+#Nombre Juan Camilo Cruz Paipilla
+#Grupo 213022_1032
+#Programa: Ingeniería de Sistemas
+#Centro: Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI) Facatativa
+
+
+"""Problema 3: Se dispone de una matriz que contiene información de 
+inventario, con el siguiente formato: 
+[Código del artículo, Nombre del artículo, Stock actual, Stock mínimo 
+requerido] 
+Se requiere desarrollar una herramienta que determine qué artículos 
+necesitan ser reabastecidos. """
+
+def calcular_cantidad_a_pedir(stock_actual: int, stock_minimo: int) -> int:
+   
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def mostrar_reporte_reabastecimiento(inventario: list) -> None:
+    print("=" * 55)
+    print("REPORTE DE REABASTECIMIENTO DE INVENTARIO")
+    print("=" * 55)
+
+    for fila in inventario:
+        codigo, nombre, stock_actual, stock_minimo = fila
+        cantidad_a_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        print(f"- {nombre} ({codigo}): {cantidad_a_pedir} unidades a pedir")
+
+    print("=" * 55)
+
+
+def main() -> None:
+    # Matriz de inventario con 6 artículos (cumple el requisito de al menos 5)
+    inventario = [
+        ["INV-01", "Teclado mecánico USB", 4, 10],
+        ["INV-02", "Mouse óptico inalámbrico", 18, 12],
+        ["INV-03", "Monitor LED 24 pulgadas", 7, 7],
+        ["INV-04", "Cable HDMI 2.0", 3, 15],
+        ["INV-05", "Memoria USB 64 GB", 9, 14],
+        ["INV-06", "Diadema con micrófono", 11, 8],
+    ]
+
+    mostrar_reporte_reabastecimiento(inventario)
+
+
+if __name__ == "__main__":
+    main()
